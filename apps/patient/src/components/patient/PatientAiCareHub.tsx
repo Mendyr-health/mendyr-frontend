@@ -10,7 +10,6 @@ import {
   MessageSquare,
   Pill,
   Send,
-  ShieldCheck,
   Sparkles,
   Star,
   Stethoscope,
@@ -108,7 +107,6 @@ interface TriageResult {
     total_visits_completed: number;
     distance_km: number | null;
     languages_spoken: string[];
-    digilocker_verified: boolean;
     match_score: number;
     match_reasons: string[];
   }>;
@@ -837,11 +835,6 @@ export default function PatientAiCareHub() {
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-foreground font-semibold">{pro.full_name}</span>
-                              {pro.digilocker_verified && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                                  <ShieldCheck className="h-3 w-3" /> DigiLocker
-                                </span>
-                              )}
                             </div>
                             <p className="text-muted-foreground mt-0.5 text-xs">
                               {humanize(pro.professional_type)} · {pro.years_of_experience} yrs exp
