@@ -12,6 +12,7 @@ import {
   MapPin,
   Phone,
   ShieldAlert,
+  Sparkles,
   Star,
   Stethoscope,
   UserRound,
@@ -92,6 +93,12 @@ export default function MobilePatientDashboard() {
           >
             <Calendar className="h-4 w-4" /> Book appointment
           </button>
+          <Link
+            href="/patient/ai-care"
+            className="border-primary/25 bg-background/80 text-primary mt-3 flex w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-semibold"
+          >
+            <Sparkles className="h-4 w-4" /> Explain a report or find care with AI
+          </Link>
           {bookedProvider && (
             <p className="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-600">
               Request started with {bookedProvider.name}. Choose a time to confirm.

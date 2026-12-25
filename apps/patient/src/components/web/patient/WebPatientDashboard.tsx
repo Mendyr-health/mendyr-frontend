@@ -11,6 +11,7 @@ import {
   Phone,
   Star,
   ShieldAlert,
+  Sparkles,
   Stethoscope,
   UserRound,
 } from 'lucide-react';
@@ -101,6 +102,26 @@ export default function WebPatientDashboard() {
             >
               <CalendarDays className="h-4 w-4" /> Book appointment
             </button>
+          </div>
+          <div className="border-primary/20 bg-background/70 mt-5 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <Sparkles className="text-primary mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-foreground text-sm font-semibold">
+                  AI Report Explainer &amp; Care-Plan Finder
+                </p>
+                <p className="text-muted-foreground text-xs">
+                  Upload prescriptions or lab reports for simple English/Hindi explanations, or let
+                  AI match the right professional.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/patient/ai-care"
+              className="text-primary inline-flex shrink-0 items-center gap-1 text-sm font-semibold hover:underline"
+            >
+              Open AI Care <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
           {bookedProvider && (
             <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-600">
