@@ -125,8 +125,8 @@ export default function LoginPage() {
               <FormItem>
                 <div className="mb-1.5 flex items-center justify-between gap-3">
                   <FormLabel>Password</FormLabel>
-                  <Link href="/forgot-password" className="text-primary text-xs hover:underline">
-                    Forgot password?
+                  <Link href="/contact" className="text-primary text-xs hover:underline">
+                    Get sign-in help
                   </Link>
                 </div>
                 <div className="relative">

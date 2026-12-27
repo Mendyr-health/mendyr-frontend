@@ -104,13 +104,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: hsl(var(--background));
-  overscroll-behavior-y: none;
-  -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -134,8 +132,7 @@ body {
     -apple-system,
     sans-serif;
   min-height: 100vh;
-  overscroll-behavior-y: none;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ─── Typography ──────────────────────────────── */

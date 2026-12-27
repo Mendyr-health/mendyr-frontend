@@ -1,3 +1,4 @@
+export const CONTACT_EMAIL = 'team@mendyr.app';
 export const APP_NAME = 'Mendyr';
 export const APP_DESCRIPTION =
   'Connecting patients with verified nurses and caregivers for at-home healthcare services.';
@@ -208,8 +209,7 @@ export const ADMIN_NAV_LINKS = [
 export const SUPER_ADMIN_NAV_LINKS = [
   { label: 'Dashboard', href: '/super-admin', icon: 'LayoutDashboard' },
   { label: 'Admins', href: '/super-admin/admins', icon: 'Shield' },
-  { label: 'Roles', href: '/super-admin/roles', icon: 'Key' },
-  { label: 'Permissions', href: '/super-admin/permissions', icon: 'Lock' },
+  { label: 'Roles & Permissions', href: '/super-admin/roles', icon: 'Key' },
   { label: 'Audit Logs', href: '/super-admin/audit-logs', icon: 'FileText' },
   { label: 'Settings', href: '/super-admin/settings', icon: 'Settings' },
 ] as const;
@@ -269,7 +269,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I contact Mendyr for support?',
-    answer:
-      'You can reach us through our Contact page, email us at support@mendyr.app, or call our helpline. We aim to respond to all inquiries within 24 hours.',
+    answer: `You can reach us through our Contact page, email us at ${CONTACT_EMAIL}, or call our helpline. We aim to respond to all inquiries within 24 hours.`,
   },
 ] as const;

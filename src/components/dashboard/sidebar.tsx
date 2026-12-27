@@ -97,6 +97,8 @@ export function DashboardSidebar({
     <>
       {/* Mobile Toggle */}
       <button
+        aria-label="Dashboard menu"
+        aria-expanded={mobileOpen}
         onClick={() => setMobileOpen(!mobileOpen)}
         className="bg-glass fixed top-4 left-4 z-50 cursor-pointer rounded-lg p-2 lg:hidden"
       >
@@ -118,7 +120,7 @@ export function DashboardSidebar({
       {/* Sidebar */}
       <aside
         className={cn(
-          'bg-sidebar border-border fixed top-0 left-0 z-40 h-screen w-64 border-r transition-transform duration-300',
+          'bg-sidebar border-border fixed top-0 left-0 z-40 h-dvh w-64 border-r transition-transform duration-300',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
       >

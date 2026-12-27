@@ -134,8 +134,7 @@ export default function SuperAdminDashboard() {
           <div className="space-y-2">
             {[
               { label: 'Manage Admins', href: '/super-admin/admins' },
-              { label: 'Manage Roles', href: '/super-admin/roles' },
-              { label: 'Manage Permissions', href: '/super-admin/permissions' },
+              { label: 'Manage Roles & Permissions', href: '/super-admin/roles' },
             ].map((item) => (
               <Link
                 key={item.href}

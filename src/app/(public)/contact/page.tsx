@@ -5,23 +5,28 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle, MapPin, Mail, Phone } from 'lucide-react';
 import { apiFetch } from '@/lib/api-client';
 
+import { CONTACT_EMAIL } from '@/lib/constants';
+
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFailed(false);
     setLoading(true);
     try {
-      await apiFetch('/api/v1/contacts', {
+      const response = await apiFetch('/api/v1/contacts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      setSubmitted(true);
+      if (response.ok) setSubmitted(true);
+      else setFailed(true);
     } catch {
-      // Handle error
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -47,7 +52,7 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="space-y-6">
             {[
-              { icon: <Mail className="h-5 w-5" />, label: 'Email', value: 'support@mendyr.app' },
+              { icon: <Mail className="h-5 w-5" />, label: 'Email', value: CONTACT_EMAIL },
               { icon: <Phone className="h-5 w-5" />, label: 'Phone', value: '+91 (800) 000-0000' },
               { icon: <MapPin className="h-5 w-5" />, label: 'Location', value: 'India' },
             ].map((item, idx) => (
@@ -86,10 +91,14 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="text-muted-foreground mb-1.5 block text-sm">
+                    <label
+                      htmlFor="contact-full"
+                      className="text-muted-foreground mb-1.5 block text-sm"
+                    >
                       Full Name *
                     </label>
                     <input
+                      id="contact-full"
                       type="text"
                       required
                       value={form.name}
@@ -99,8 +108,14 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-muted-foreground mb-1.5 block text-sm">Email *</label>
+                    <label
+                      htmlFor="contact-email"
+                      className="text-muted-foreground mb-1.5 block text-sm"
+                    >
+                      Email *
+                    </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={form.email}
@@ -112,8 +127,14 @@ export default function ContactPage() {
                 </div>
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="text-muted-foreground mb-1.5 block text-sm">Phone</label>
+                    <label
+                      htmlFor="contact-phone"
+                      className="text-muted-foreground mb-1.5 block text-sm"
+                    >
+                      Phone
+                    </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -122,8 +143,14 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-muted-foreground mb-1.5 block text-sm">Subject *</label>
+                    <label
+                      htmlFor="contact-subject"
+                      className="text-muted-foreground mb-1.5 block text-sm"
+                    >
+                      Subject *
+                    </label>
                     <input
+                      id="contact-subject"
                       type="text"
                       required
                       value={form.subject}
@@ -134,8 +161,14 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-muted-foreground mb-1.5 block text-sm">Message *</label>
+                  <label
+                    htmlFor="contact-message"
+                    className="text-muted-foreground mb-1.5 block text-sm"
+                  >
+                    Message *
+                  </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={5}
                     value={form.message}
@@ -152,6 +185,11 @@ export default function ContactPage() {
                   <Send className="h-4 w-4" />
                   {loading ? 'Sending...' : 'Send Message'}
                 </button>
+                {failed && (
+                  <p role="alert" className="text-sm text-red-700">
+                    Unable to send your message. Please try again.
+                  </p>
+                )}
               </form>
             )}
           </motion.div>

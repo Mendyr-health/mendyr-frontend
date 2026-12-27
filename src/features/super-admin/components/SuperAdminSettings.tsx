@@ -5,12 +5,14 @@ import { motion } from 'framer-motion';
 import { Settings, Save, Loader2, CheckCircle } from 'lucide-react';
 import { apiFetch } from '@/lib/api-client';
 
+import { CONTACT_EMAIL } from '@/lib/constants';
+
 export default function SuperAdminSettings() {
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);
   const [settings, setSettings] = useState({
     siteName: 'Mendyr',
-    supportEmail: 'support@mendyr.app',
+    supportEmail: CONTACT_EMAIL,
     launchDate: '',
     maintenanceMode: false,
     registrationEnabled: true,

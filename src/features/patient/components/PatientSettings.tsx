@@ -4,6 +4,8 @@ import { Bell, Lock, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
+import { CONTACT_EMAIL } from '@/lib/constants';
+
 export default function PatientSettings() {
   return (
     <div className="space-y-8 pt-8 lg:pt-0">
@@ -79,8 +81,8 @@ export default function PatientSettings() {
         </div>
         <p className="text-muted-foreground mb-3 text-sm">
           Need help? Contact our support team at{' '}
-          <a href="mailto:support@mendyr.app" className="text-primary-light hover:underline">
-            support@mendyr.app
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-light hover:underline">
+            {CONTACT_EMAIL}
           </a>
         </p>
       </motion.div>
