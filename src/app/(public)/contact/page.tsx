@@ -5,9 +5,10 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle, MapPin, Mail, Phone } from 'lucide-react';
 import { apiFetch } from '@/lib/api-client';
 
-import { CONTACT_EMAIL } from '@/lib/constants';
+import { useWebsite } from '@/lib/website';
 
 export default function ContactPage() {
+  const site = useWebsite();
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -52,9 +53,9 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="space-y-6">
             {[
-              { icon: <Mail className="h-5 w-5" />, label: 'Email', value: CONTACT_EMAIL },
-              { icon: <Phone className="h-5 w-5" />, label: 'Phone', value: '+91 (800) 000-0000' },
-              { icon: <MapPin className="h-5 w-5" />, label: 'Location', value: 'India' },
+              { icon: <Mail className="h-5 w-5" />, label: 'Email', value: site.email },
+              { icon: <Phone className="h-5 w-5" />, label: 'Phone', value: site.phone },
+              { icon: <MapPin className="h-5 w-5" />, label: 'Location', value: site.location },
             ].map((item, idx) => (
               <motion.div
                 key={idx}
