@@ -37,7 +37,8 @@ import {
   LampEffect,
   InfiniteMovingCards,
 } from '@/components/aceternity';
-import { HEALTHCARE_SERVICES, FAQ_ITEMS } from '@/lib/constants';
+import { useWebsite } from '@/lib/website';
+import { HEALTHCARE_SERVICES, FAQ_ITEMS, CONTACT_EMAIL } from '@/lib/constants';
 import { apiFetch } from '@/lib/api-client';
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -52,8 +53,17 @@ const iconMap: Record<string, React.ReactNode> = {
 // ─── Hero Section ────────────────────────────────
 
 function HeroSection() {
+  const site = useWebsite();
   return (
-    <section className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden py-12">
+    <section
+      style={{
+        backgroundColor: site.background || undefined,
+        backgroundImage: site.image ? 'url("' + encodeURI(site.image) + '")' : undefined,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+      className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden py-12"
+    >
       <Spotlight className="-top-40 left-0 md:-top-20 md:left-60" fill="var(--color-primary)" />
       <BackgroundBeams />
 
@@ -70,7 +80,8 @@ function HeroSection() {
 
         <h1>
           <TextGenerateEffect
-            words="Healthcare That Comes Home to You"
+            key={site.headline}
+            words={site.headline}
             className="text-foreground mx-auto max-w-4xl font-[family-name:var(--font-outfit)] text-[clamp(2rem,8vw,5rem)] leading-[1.05] font-bold tracking-tight"
           />
         </h1>
@@ -81,8 +92,7 @@ function HeroSection() {
           transition={{ delay: 0.2, duration: 0.5 }}
           className="text-muted-foreground mx-auto mt-6 max-w-2xl px-2 text-base leading-relaxed sm:text-lg md:text-xl"
         >
-          Mendyr connects you with verified nurses and caregivers for professional healthcare
-          services delivered right to your doorstep.
+          {site.intro}
         </motion.p>
 
         <motion.div
@@ -394,6 +404,13 @@ function NurseCTASection() {
 // ─── FAQ Section ─────────────────────────────────
 
 function FAQSection() {
+  const { faqs, email } = useWebsite();
+  const questions = faqs.length
+    ? faqs.map(({ q, a }) => ({ question: q, answer: a }))
+    : FAQ_ITEMS.map((item) => ({
+        ...item,
+        answer: item.answer.replace(CONTACT_EMAIL, () => email),
+      }));
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -411,7 +428,7 @@ function FAQSection() {
         </motion.div>
 
         <div className="space-y-3">
-          {FAQ_ITEMS.map((faq, idx) => (
+          {questions.map((faq, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 10 }}
@@ -554,14 +571,28 @@ function WaitlistSection() {
 // ─── Main Landing Page ───────────────────────────
 
 export default function LandingPage() {
+  const { hidden, testimonials } = useWebsite();
   return (
     <>
       <HeroSection />
-      <ServicesSection />
-      <WhyMendyrSection />
-      <HowItWorksSection />
-      <NurseCTASection />
-      <FAQSection />
+      {!hidden.includes('services') && <ServicesSection />}
+      {!hidden.includes('benefits') && <WhyMendyrSection />}
+      {!hidden.includes('steps') && <HowItWorksSection />}
+      {!hidden.includes('recruitment') && <NurseCTASection />}
+      {testimonials.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="mb-8 text-center text-3xl font-bold">Testimonials</h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            {testimonials.map(({ quote, author }, i) => (
+              <figure key={i} className="rounded-xl border p-6">
+                <blockquote>“{quote}”</blockquote>
+                <figcaption className="mt-4 font-semibold">{author}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      {!hidden.includes('faq') && <FAQSection />}
       <WaitlistSection />
     </>
   );

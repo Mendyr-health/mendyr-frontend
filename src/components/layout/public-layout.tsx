@@ -5,9 +5,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Heart } from 'lucide-react';
+import { useWebsite } from '@/lib/website';
 import { PUBLIC_NAV_LINKS } from '@/lib/constants';
 
 export function PublicHeader() {
+  const { tabs } = useWebsite();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -30,11 +32,11 @@ export function PublicHeader() {
         <nav
           id="public-nav"
           aria-label="Main"
-          className={`${open ? 'flex' : 'hidden'} bg-background border-border absolute inset-x-0 top-full max-h-[75dvh] flex-col overflow-y-auto border-b p-4 shadow-md lg:static lg:mx-auto lg:flex lg:flex-row lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
+          className={`${open ? 'flex' : 'hidden'} bg-background border-border absolute inset-x-0 top-full max-h-[75dvh] flex-col overflow-y-auto border-b p-4 shadow-md lg:static lg:mx-auto lg:flex lg:min-w-0 lg:flex-row lg:overflow-x-auto lg:border-0 lg:bg-transparent lg:p-0 lg:whitespace-nowrap lg:shadow-none`}
         >
-          {PUBLIC_NAV_LINKS.map((link) => (
+          {[...PUBLIC_NAV_LINKS, ...tabs].map((link) => (
             <Link
-              key={link.href}
+              key={link.label + link.href}
               href={link.href}
               aria-current={pathname === link.href ? 'page' : undefined}
               onClick={() => setOpen(false)}
@@ -80,6 +82,7 @@ export function PublicHeader() {
 }
 
 export function PublicFooter() {
+  const site = useWebsite();
   const footerLinks = {
     Services: [
       { label: 'Home Nursing', href: '/services/home-nursing' },
@@ -90,6 +93,7 @@ export function PublicFooter() {
     Company: [
       { label: 'About Us', href: '/about' },
       { label: 'Become a Nurse', href: '/become-a-nurse' },
+      ...site.tabs,
       { label: 'Contact', href: '/contact' },
     ],
   };
@@ -111,10 +115,7 @@ export function PublicFooter() {
                 style={{ width: 'auto' }}
               />
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Connecting patients with verified nurses and caregivers for professional at-home
-              healthcare services.
-            </p>
+            <p className="text-muted-foreground text-sm leading-relaxed">{site.footer}</p>
           </div>
 
           {/* Links */}
@@ -125,7 +126,7 @@ export function PublicFooter() {
               </h4>
               <ul className="space-y-4 md:space-y-3">
                 {links.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.label + link.href}>
                     <Link
                       href={link.href}
                       className="text-muted-foreground hover:text-primary block py-1 text-base transition-colors md:text-sm"
