@@ -28,10 +28,9 @@ jobs:
         run: npm run type-check
 
       - name: Check Prettier Formatting
-        run: npx prettier --check "apps/**/*.{ts,tsx,css,json}" "packages/**/*.{ts,tsx,css,json}"
+        run: npx prettier --check "src/**/*.{ts,tsx,css,json}"
 
-      - name: Build Workspaces
+      - name: Build web app
         run: npm run build
         env:
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || 'http://localhost:8000' }}
-          NEXT_PUBLIC_APP_TARGET: patient

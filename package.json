@@ -1,29 +1,16 @@
 {
-  "name": "mendyr-workspace",
+  "name": "mendyr-frontend",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "npm run dev -w @mendyr/patient",
-    "build": "npm run build --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
-    "type-check": "npm run type-check --workspaces --if-present",
-    "format": "prettier --write \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,tsx,css,json}\"",
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --ext .ts,.tsx",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
     "prepare": "husky"
   },
   "dependencies": {
-    "@capacitor/android": "^8.4.2",
-    "@capacitor/app": "^8.1.1",
-    "@capacitor/core": "^8.4.2",
-    "@capacitor/dialog": "^8.0.1",
-    "@capacitor/haptics": "^8.0.2",
-    "@capacitor/ios": "^8.4.2",
-    "@capacitor/keyboard": "^8.0.5",
-    "@capacitor/push-notifications": "^8.1.2",
-    "@capacitor/splash-screen": "^8.0.2",
-    "@capacitor/status-bar": "^8.0.3",
     "@hookform/resolvers": "^5.4.0",
     "@next/third-parties": "^16",
     "@radix-ui/react-accordion": "^1",
@@ -68,11 +55,18 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "concurrently": "^9.2.4",
-    "glob": "^13.0.6",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
     "husky": "^9.1.7",
     "lint-staged": "^17.4.1",
-    "prettier": "^3.9.6"
+    "prettier": "^3.9.6",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   },
   "lint-staged": {
     "*.{ts,tsx,css,json}": "prettier --write"
