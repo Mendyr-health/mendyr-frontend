@@ -2,40 +2,44 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle, Clock, DollarSign, Shield, Heart, Star } from 'lucide-react';
-import { MovingBorder, BentoGrid, BentoGridItem } from '@/components/aceternity';
+import { ArrowRight, CheckCircle, Clock, IndianRupee, Shield, Heart, Star } from 'lucide-react';
+import { CareBenefits } from '@/components/layout/care-benefits';
+import Image from 'next/image';
 
 export default function BecomeANursePage() {
   const benefits = [
     {
       title: 'Flexible Schedule',
+      photo: 'care-visit',
       description: 'Set your own working hours and availability. Work when it suits you best.',
       icon: <Clock className="text-primary h-5 w-5" />,
     },
     {
       title: 'Competitive Pay',
-      description:
-        'Earn above-market rates for your expertise. Transparent payout with no hidden deductions.',
-      icon: <DollarSign className="text-primary h-5 w-5" />,
+      photo: 'care-plan',
+      description: 'See the payout for each visit before you commit to a booking.',
+      icon: <IndianRupee className="text-primary h-5 w-5" />,
     },
     {
       title: 'Verified Platform',
+      photo: 'care-team',
       description:
         'Join a trusted platform that values and verifies every healthcare professional.',
       icon: <Shield className="text-primary h-5 w-5" />,
     },
     {
       title: 'Meaningful Work',
+      photo: 'home-care',
       description:
         "Make a real difference in patients' lives by delivering care right to their homes.",
       icon: <Heart className="text-primary h-5 w-5" />,
     },
     {
       title: 'Professional Growth',
+      photo: 'nurses',
       description:
         'Access training resources, certifications, and a community of healthcare peers.',
       icon: <Star className="text-primary h-5 w-5" />,
-      className: 'md:col-span-2',
     },
   ];
 
@@ -51,45 +55,27 @@ export default function BecomeANursePage() {
   return (
     <div>
       <section className="care-intro">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-4xl font-bold md:text-5xl">
-            Join the <span className="text-gradient">Mendyr</span> Team
+        <div>
+          <p className="care-label">Nursing careers</p>
+          <h1>
+            Join the <em>Mendyr team</em>
           </h1>
-          <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
-            Empower yourself as a healthcare professional. Set your schedule, earn well, and
-            transform lives from the comfort of patients&apos; homes.
-          </p>
-          <MovingBorder as="div" containerClassName="inline-block cursor-pointer" duration={4000}>
-            <Link
-              href="/register/nurse"
-              className="text-foreground flex items-center gap-2 px-4 py-1 text-lg font-semibold"
-            >
-              Apply Now <ArrowRight className="h-5 w-5" />
-            </Link>
-          </MovingBorder>
+          <p>Set your schedule and provide care in patients’ homes.</p>
+          <Link href="/register/nurse" className="care-action">
+            Apply now <ArrowRight size={18} />
+          </Link>
         </div>
+        <Image src="/nurses.webp" width={900} height={600} priority alt="" />
       </section>
-
-      {/* Benefits */}
-      <section className="px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-foreground mb-12 text-center font-[family-name:var(--font-outfit)] text-3xl font-bold">
-            Why Nurses Love <span className="text-gradient">Mendyr</span>
-          </h2>
-          <BentoGrid>
-            {benefits.map((b, idx) => (
-              <BentoGridItem
-                key={idx}
-                title={b.title}
-                description={b.description}
-                icon={b.icon}
-                className={b.className}
-              />
-            ))}
-          </BentoGrid>
-        </div>
-      </section>
-
+      <CareBenefits
+        label="Working with us"
+        heading={
+          <>
+            Why choose <em>Mendyr?</em>
+          </>
+        }
+        items={benefits}
+      />
       {/* Requirements */}
       <section className="bg-background px-6 py-24">
         <div className="mx-auto max-w-3xl">

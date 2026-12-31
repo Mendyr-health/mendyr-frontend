@@ -11,3 +11,10 @@ Photos are local WebP exports under the [Pexels license](https://www.pexels.com/
 - [emergency-assistance](https://www.pexels.com/photo/263402/)
 
 [ECG by Aneesh Ravi](https://lottiefiles.com/free-animation/ecg-nFJKmPyH46) was converted from Lottie to SVG with a blue stroke and a single draw animation. The adaptation is distributed under the [Lottie Simple License](https://lottiefiles.com/page/license) included in the SVG.
+
+Additional Pexels photographs
+
+- [Care team](https://www.pexels.com/photo/7551617/)
+- [Care plan](https://www.pexels.com/photo/7551638/)
+- [Home visit](https://www.pexels.com/photo/7551606/)
+- [Nursing professionals](https://www.pexels.com/photo/6129507/)

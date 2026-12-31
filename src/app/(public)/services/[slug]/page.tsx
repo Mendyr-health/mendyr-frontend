@@ -32,7 +32,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <div className="py-12">
-      <div className="mx-auto max-w-4xl px-6">
+      <div className="care-detail">
         <Link
           href="/services"
           className="text-muted-foreground hover:text-primary mb-8 inline-flex items-center gap-2 text-sm transition-colors"
@@ -47,9 +47,9 @@ export default async function ServiceDetailPage({ params }: Props) {
           height={410}
           alt=""
           priority
-          className="max-h-96 w-full rounded-t-3xl object-cover"
+          className="w-full rounded-3xl object-cover"
         />
-        <div className="bg-glass rounded-b-3xl p-6 md:p-12">
+        <div className="care-detail-copy">
           <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl">
             {service.name}
           </h1>

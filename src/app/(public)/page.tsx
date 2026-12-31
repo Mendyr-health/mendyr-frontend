@@ -5,21 +5,19 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
   ShieldCheck,
-  Eye,
-  DollarSign,
+  IndianRupee,
   Home,
   Phone,
   ArrowRight,
   CheckCircle,
-  ChevronDown,
-  ChevronUp,
+  Plus,
   Send,
   UserPlus,
   Bell,
   CalendarCheck,
   ArrowDown,
 } from 'lucide-react';
-import { BentoGrid, BentoGridItem } from '@/components/aceternity';
+import { CareBenefits } from '@/components/layout/care-benefits';
 import { CareDirectory } from '@/components/layout/care-directory';
 import { contactEmailUrl, useWebsite } from '@/lib/website';
 import { FAQ_ITEMS, CONTACT_EMAIL } from '@/lib/constants';
@@ -44,15 +42,6 @@ function HeroSection() {
             unoptimized
             alt=""
           />
-          {!image && (
-            <Image
-              className="care-inset"
-              src="/post-operative-care.webp"
-              alt=""
-              width={220}
-              height={220}
-            />
-          )}
         </div>
       )}
       <div className="care-copy">
@@ -88,74 +77,46 @@ function HeroSection() {
 }
 
 function WhyMendyrSection() {
-  const features = [
-    {
-      title: 'Verified & Vetted Nurses',
-      description:
-        'Every nurse undergoes thorough background checks, credential verification, and skill assessment.',
-      icon: <ShieldCheck className="text-primary h-5 w-5" />,
-    },
-    {
-      title: 'Background Checks',
-      description:
-        'Comprehensive Aadhaar verification, criminal record checks, and reference validation for your safety.',
-      icon: <Eye className="text-primary h-5 w-5" />,
-    },
-    {
-      title: 'Transparent Pricing',
-      description:
-        'No hidden charges. Clear pricing for every service with upfront cost estimates before booking.',
-      icon: <DollarSign className="text-primary h-5 w-5" />,
-    },
-    {
-      title: 'Home-Based Care',
-      description:
-        'Professional healthcare in the comfort of your home. No hospital visits, no waiting rooms.',
-      icon: <Home className="text-primary h-5 w-5" />,
-    },
-    {
-      title: 'Emergency Support',
-      description:
-        '24/7 emergency assistance with rapid response teams ready to provide critical care when needed.',
-      icon: <Phone className="text-primary h-5 w-5" />,
-      className: 'md:col-span-2',
-    },
-  ];
-
   return (
-    <section className="px-6 py-24">
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16 text-center"
-        >
-          <h2 className="text-foreground font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl">
-            Why <span className="text-gradient">Mendyr</span>?
-          </h2>
-          <p className="text-muted-foreground mx-auto mt-4 max-w-2xl">
-            We&apos;re building the most trusted home healthcare platform in India.
-          </p>
-        </motion.div>
-
-        <BentoGrid>
-          {features.map((feature, idx) => (
-            <BentoGridItem
-              key={idx}
-              title={feature.title}
-              description={feature.description}
-              icon={feature.icon}
-              className={feature.className}
-            />
-          ))}
-        </BentoGrid>
-      </div>
-    </section>
+    <CareBenefits
+      label="For patients & families"
+      heading={
+        <>
+          Why <em>Mendyr?</em>
+        </>
+      }
+      items={[
+        {
+          title: 'Verified nurses',
+          description:
+            'We check nursing credentials, references and identity, and assess practical skills before a nurse joins Mendyr.',
+          photo: 'care-team',
+          icon: <ShieldCheck />,
+        },
+        {
+          title: 'Upfront pricing',
+          description: 'Compare price ranges by service and see an estimate before you book.',
+          photo: 'care-plan',
+          icon: <IndianRupee />,
+        },
+        {
+          title: 'Care in familiar surroundings',
+          description:
+            'Choose home visits for everyday nursing, recovery after surgery or help with mobility.',
+          photo: 'care-visit',
+          icon: <Home />,
+        },
+        {
+          title: 'Emergency support',
+          description:
+            'Find emergency assistance in the service directory. For an immediate emergency, contact local emergency services directly.',
+          photo: 'emergency-assistance',
+          icon: <Phone />,
+        },
+      ]}
+    />
   );
 }
-
-// ─── How It Works Section ────────────────────────
 
 function HowItWorksSection() {
   const steps = [
@@ -183,78 +144,41 @@ function HowItWorksSection() {
   ];
 
   return (
-    <section className="px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16 text-center"
-        >
-          <h2 className="text-foreground font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl">
-            How It <span className="text-gradient">Works</span>
-          </h2>
-        </motion.div>
-
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="from-primary via-primary/20 absolute top-0 bottom-0 left-8 w-px bg-gradient-to-b to-transparent md:left-1/2" />
-
-          <div className="space-y-12">
-            {steps.map((step, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.15 }}
-                className={`relative flex items-center gap-8 ${
-                  idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                }`}
-              >
-                {/* Step number */}
-                <div className="bg-gradient-primary absolute left-8 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full text-sm font-bold text-white md:left-1/2">
-                  {idx + 1}
-                </div>
-
-                {/* Content */}
-                <div
-                  className={`ml-20 md:ml-0 md:w-1/2 ${idx % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16'}`}
-                >
-                  <div className="bg-glass rounded-xl p-6">
-                    <div
-                      className={`mb-2 flex items-center gap-3 ${idx % 2 === 0 ? 'md:justify-end' : ''}`}
-                    >
-                      <div className="text-primary">{step.icon}</div>
-                      <h3 className="text-foreground text-lg font-semibold">{step.title}</h3>
-                    </div>
-                    <p className="text-muted-foreground text-sm">{step.description}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
+    <section className="care-steps">
+      <p className="care-label">Getting started</p>
+      <h2>
+        How it <em>works</em>
+      </h2>
+      <ol>
+        {steps.map((step, i) => (
+          <li key={step.title}>
+            <div>
+              {step.icon}
+              <span>0{i + 1}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
-// ─── Nurse CTA Section ───────────────────────────
-
 function NurseCTASection() {
   return (
     <section className="care-recruit">
+      <Image src="/nurses.webp" width={900} height={600} alt="" />
       <div>
-        <h2>Are you a healthcare professional?</h2>
-        <p>
-          Join Mendyr’s network of nurses and caregivers. Choose your schedule and provide care in
-          your community.
-        </p>
+        <p className="care-label">For nurses</p>
+        <h2>
+          Care for people in <em>your community.</em>
+        </h2>
+        <p>Join Mendyr’s network of nurses and caregivers and choose your own schedule.</p>
+        <Link className="care-action" href="/become-a-nurse">
+          Explore nursing opportunities <ArrowRight size={18} />
+        </Link>
       </div>
-      <Link className="care-action" href="/register/nurse">
-        Apply as a nurse <ArrowRight size={18} />
-      </Link>
     </section>
   );
 }
@@ -267,67 +191,31 @@ function FAQSection() {
         ...item,
         answer: item.answer.replace(CONTACT_EMAIL, () => email),
       }));
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   return (
-    <section className="px-6 py-24">
-      <div className="mx-auto max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16 text-center"
-        >
-          <h2 className="text-foreground font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl">
-            Frequently Asked <span className="text-gradient">Questions</span>
-          </h2>
-        </motion.div>
-
-        <div className="space-y-3">
-          {questions.map((faq, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05 }}
-              className="bg-glass overflow-hidden rounded-xl"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="flex w-full items-center justify-between px-6 py-4 text-left"
-                aria-expanded={openIndex === idx}
-              >
-                <span className="text-foreground pr-4 font-medium">{faq.question}</span>
-                {openIndex === idx ? (
-                  <ChevronUp className="text-primary h-5 w-5 shrink-0" />
-                ) : (
-                  <ChevronDown className="text-muted-foreground h-5 w-5 shrink-0" />
-                )}
-              </button>
-              <motion.div
-                aria-hidden={openIndex !== idx}
-                initial={false}
-                animate={{
-                  height: openIndex === idx ? 'auto' : 0,
-                  opacity: openIndex === idx ? 1 : 0,
-                }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden"
-              >
-                <p className="text-muted-foreground px-6 pb-4 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </motion.div>
-            </motion.div>
-          ))}
-        </div>
+    <section className="care-faq">
+      <div>
+        <p className="care-label">Help centre</p>
+        <h2>
+          Common <em>questions</em>
+        </h2>
+        <Link href="/contact" className="care-link">
+          Contact us <ArrowRight size={17} />
+        </Link>
+      </div>
+      <div>
+        {questions.map(({ question, answer }, i) => (
+          <details key={i} name="public-faq">
+            <summary>
+              {question}
+              <Plus size={20} aria-hidden />
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );
 }
-
-// ─── Waitlist CTA Section ────────────────────────
 
 function WaitlistSection() {
   const site = useWebsite();
@@ -366,7 +254,7 @@ function WaitlistSection() {
             viewport={{ once: true }}
             className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl"
           >
-            Be the First to <span className="text-gradient">Know</span>
+            Join the <em>waitlist</em>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
@@ -375,7 +263,7 @@ function WaitlistSection() {
             transition={{ delay: 0.2 }}
             className="text-muted-foreground mb-8"
           >
-            Join our waitlist and get notified when Mendyr launches in your area.
+            Get an email when Mendyr launches in your area.
           </motion.p>
 
           {submitted ? (
@@ -448,11 +336,13 @@ export default function LandingPage() {
       {!hidden.includes('steps') && <HowItWorksSection />}
       {!hidden.includes('recruitment') && <NurseCTASection />}
       {testimonials.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="mb-8 text-center text-3xl font-bold">Testimonials</h2>
-          <div className="grid gap-5 md:grid-cols-3">
+        <section className="care-quotes">
+          <h2 className="mb-8">
+            In their <em>words</em>
+          </h2>
+          <div className="quote-grid">
             {testimonials.map(({ quote, author }, i) => (
-              <figure key={i} className="rounded-xl border p-6">
+              <figure key={i} className="rounded-3xl bg-white p-8">
                 <blockquote>“{quote}”</blockquote>
                 <figcaption className="mt-4 font-semibold">{author}</figcaption>
               </figure>

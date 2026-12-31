@@ -35,15 +35,15 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-16">
+    <div className="care-contact">
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-16 text-center"
+          className="mb-10"
         >
           <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-4xl font-bold md:text-5xl">
-            Get in <span className="text-gradient">Touch</span>
+            Get in <em>touch</em>
           </h1>
           <p className="text-muted-foreground text-lg">
             Have a question? We&apos;d love to hear from you.
@@ -52,7 +52,7 @@ export default function ContactPage() {
 
         <div className="grid gap-8 md:grid-cols-3">
           {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="contact-info">
             {[
               { icon: <Mail className="h-5 w-5" />, label: 'Email', value: site.email },
               { icon: <Phone className="h-5 w-5" />, label: 'Phone', value: site.phone },
@@ -63,7 +63,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-glass flex items-start gap-4 rounded-xl p-6"
+                className="flex items-start gap-4 py-6"
               >
                 <div className="bg-gradient-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                   {item.icon}
@@ -96,7 +96,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-glass rounded-2xl p-8 md:col-span-2"
+            className="rounded-3xl bg-white p-6 md:col-span-2 md:p-10"
           >
             {submitted ? (
               <div className="flex h-full flex-col items-center justify-center py-12 text-center">

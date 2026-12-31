@@ -130,16 +130,17 @@ export function PublicFooter() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link href="/" className="mb-4 flex items-center gap-2">
+            <Link href="/" className="mb-4 flex items-center gap-2 text-2xl font-semibold">
               <Image
                 src="/mendyr.png"
                 loading="eager"
-                alt="Mendyr Logo"
+                alt=""
                 width={120}
                 height={40}
                 className="h-8 w-auto object-contain"
                 style={{ width: 'auto' }}
               />
+              Mendyr
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">{site.footer}</p>
           </div>
