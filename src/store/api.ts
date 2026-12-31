@@ -1,12 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-// Define a service using a base URL and expected endpoints
-const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+import { apiUrl } from '@/lib/api-client';
 
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({
-    baseUrl: `${API_ORIGIN}/api/v1/`,
+    baseUrl: apiUrl('/api/v1/'),
     credentials: 'include',
     prepareHeaders: (headers) => {
       // Tokens are handled via httpOnly cookies in Mendyr architecture,
