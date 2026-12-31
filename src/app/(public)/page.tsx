@@ -34,18 +34,30 @@ function HeroSection() {
   return (
     <section className="care-hero" style={{ backgroundColor: site.background || undefined }}>
       {(!site.background || image) && (
-        <Image
-          className="care-cover"
-          src={image || '/home-care.webp'}
-          onError={() => setFailedImage(image)}
-          fill
-          priority
-          unoptimized
-          alt=""
-        />
+        <div className="care-portrait">
+          <Image
+            className="care-cover"
+            src={image || '/home-care.webp'}
+            onError={() => setFailedImage(image)}
+            fill
+            priority
+            unoptimized
+            alt=""
+          />
+          {!image && (
+            <Image
+              className="care-inset"
+              src="/post-operative-care.webp"
+              alt=""
+              width={220}
+              height={220}
+            />
+          )}
+        </div>
       )}
       <div className="care-copy">
         <a className="care-label" href="#waitlist">
+          <Image src="/care-pulse.svg" alt="" width={58} height={30} unoptimized />
           Join the waitlist
         </a>
         <h1>
