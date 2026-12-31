@@ -23,6 +23,14 @@ Open http://localhost:3000. The FastAPI backend defaults to http://localhost:800
 
 Run `npm run lint`, `npm run type-check` and `npm run build` before opening a pull request. Deploy the static files from `out/`.
 
+## Public website
+
+The homepage and `/services` share `src/components/layout/care-directory.tsx`. Search filters the local `HEALTHCARE_SERVICES` list. Add a matching `public/<slug>.webp` for every service and rebuild the static export. Check the detail URL directly and try a search with no results.
+
+The public layout loads `app.website` through `src/lib/website.tsx`. An unavailable configuration leaves bundled defaults in place. A failed hero image falls back to the configured color or local photo. If form delivery fails, visitors can use the configured contact email.
+
+An explicit `NEXT_PUBLIC_API_URL` takes precedence. When unset, only mendyr.app and www.mendyr.app default to the deployed API. Preview builds need their own API override. Run `node --test tests/api-client.test.mjs` with Node 24 to check origin selection.
+
 ## 🌳 Git Workflow & Branch Naming Conventions
 
 To keep our repository organized and our CI/CD pipelines running smoothly, please follow these branch naming conventions when creating new branches:

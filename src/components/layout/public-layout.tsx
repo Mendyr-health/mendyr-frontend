@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -13,11 +13,31 @@ export function PublicHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  const menu = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    header.current?.querySelector<HTMLAnchorElement>('nav a')?.focus();
+    function closeOutside(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
+  }, [open]);
+
   return (
     <header
-      className="bg-background/95 border-border sticky top-0 z-50 border-b backdrop-blur-lg"
+      ref={header}
+      className="care-header"
       onKeyDown={(event) => {
-        if (event.key === 'Escape') setOpen(false);
+        if (event.key === 'Escape' && open) {
+          setOpen(false);
+          menu.current?.focus();
+        }
       }}
     >
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 lg:px-8">
@@ -38,7 +58,12 @@ export function PublicHeader() {
             <Link
               key={link.label + link.href}
               href={link.href}
-              aria-current={pathname === link.href ? 'page' : undefined}
+              aria-current={
+                pathname === link.href ||
+                (link.href === '/services' && pathname.startsWith('/services/'))
+                  ? 'page'
+                  : undefined
+              }
               onClick={() => setOpen(false)}
               className="text-muted-foreground hover:text-primary aria-[current=page]:text-primary px-3 py-3 text-sm font-medium"
             >
@@ -50,7 +75,7 @@ export function PublicHeader() {
             onClick={() => setOpen(false)}
             className="text-primary px-3 py-3 text-sm font-medium lg:hidden"
           >
-            Get Started
+            Get started
           </Link>
         </nav>
         <Link
@@ -62,13 +87,14 @@ export function PublicHeader() {
         </Link>
         <Link
           href="/register/patient"
-          className="bg-gradient-primary hidden rounded-xl px-5 py-2.5 text-sm font-medium text-white lg:block"
+          className="care-start bg-gradient-primary hidden rounded-xl px-5 py-2.5 text-sm font-medium text-white lg:block"
         >
-          Get Started
+          Get started
         </Link>
         <button
           type="button"
-          aria-label="Menu"
+          ref={menu}
+          aria-label={open ? 'Close menu' : 'Menu'}
           aria-expanded={open}
           aria-controls="public-nav"
           onClick={() => setOpen(!open)}
@@ -104,16 +130,17 @@ export function PublicFooter() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link href="/" className="mb-4 flex items-center gap-2">
+            <Link href="/" className="mb-4 flex items-center gap-2 text-2xl font-semibold">
               <Image
                 src="/mendyr.png"
                 loading="eager"
-                alt="Mendyr Logo"
+                alt=""
                 width={120}
                 height={40}
                 className="h-8 w-auto object-contain"
                 style={{ width: 'auto' }}
               />
+              Mendyr
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">{site.footer}</p>
           </div>

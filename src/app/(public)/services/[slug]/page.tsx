@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -30,8 +31,8 @@ export default async function ServiceDetailPage({ params }: Props) {
   if (!service) notFound();
 
   return (
-    <div className="pt-24 pb-24">
-      <div className="mx-auto max-w-4xl px-6">
+    <div className="py-12">
+      <div className="care-detail">
         <Link
           href="/services"
           className="text-muted-foreground hover:text-primary mb-8 inline-flex items-center gap-2 text-sm transition-colors"
@@ -40,7 +41,15 @@ export default async function ServiceDetailPage({ params }: Props) {
           Back to Services
         </Link>
 
-        <div className="bg-glass rounded-2xl p-8 md:p-12">
+        <Image
+          src={'/' + service.slug + '.webp'}
+          width={618}
+          height={410}
+          alt=""
+          priority
+          className="w-full rounded-3xl object-cover"
+        />
+        <div className="care-detail-copy">
           <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl">
             {service.name}
           </h1>
@@ -61,7 +70,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               </ul>
             </div>
 
-            <div className="bg-sidebar rounded-xl p-6">
+            <div className="rounded-xl bg-blue-50 p-6">
               <h2 className="text-foreground mb-2 text-xl font-semibold">Pricing</h2>
               <p className="text-gradient mb-4 text-2xl font-bold">{service.pricingRange}</p>
               <p className="text-muted-foreground mb-6 text-sm">

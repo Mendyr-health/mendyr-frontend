@@ -1,8 +1,7 @@
 'use client';
 import { useWebsite } from '@/lib/website';
 import Image from 'next/image';
-import { Heart, Target, Eye, Users } from 'lucide-react';
-import { LampEffect, BentoGrid, BentoGridItem } from '@/components/aceternity';
+import { Heart, Target, Eye } from 'lucide-react';
 
 const founders = [
   {
@@ -32,49 +31,31 @@ const founders = [
 export default function AboutContent() {
   const site = useWebsite();
   return (
-    <div className="pt-24">
+    <div>
       {/* Hero */}
-      <LampEffect className="py-20">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-4xl font-bold md:text-5xl">
-            About <span className="text-gradient">Mendyr</span>
+      <section className="care-intro">
+        <div>
+          <p className="care-label">Our story</p>
+          <h1>
+            About <em>Mendyr</em>
           </h1>
-          <p className="text-muted-foreground text-lg leading-relaxed">{site.about}</p>
+          <p>{site.about}</p>
         </div>
-      </LampEffect>
-
-      {/* Mission / Vision / Values */}
-      <section className="px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <BentoGrid>
-            <BentoGridItem
-              title="Our Mission"
-              description={site.mission}
-              icon={<Target className="text-primary h-5 w-5" />}
-              className="md:col-span-2"
-            />
-            <BentoGridItem
-              title="Our Vision"
-              description={site.vision}
-              icon={<Eye className="text-primary h-5 w-5" />}
-            />
-            <BentoGridItem
-              title="Our Values"
-              description={site.values}
-              icon={<Heart className="text-primary h-5 w-5" />}
-            />
-            {!site.hidden.includes('founders') && (
-              <BentoGridItem
-                title="Our Team"
-                description="Meet the four founders behind Mendyr, united by a shared goal — making healthcare more human and accessible."
-                icon={<Users className="text-primary h-5 w-5" />}
-                className="md:col-span-2"
-              />
-            )}
-          </BentoGrid>
-        </div>
+        <Image src="/care-team.webp" width={900} height={600} priority alt="" />
       </section>
-
+      <section className="care-principles">
+        {[
+          { title: 'Our mission', text: site.mission, Icon: Target },
+          { title: 'Our vision', text: site.vision, Icon: Eye },
+          { title: 'Our values', text: site.values, Icon: Heart },
+        ].map(({ title, text, Icon }) => (
+          <div key={title}>
+            <Icon />
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+        ))}
+      </section>
       {/* Founding team */}
       {!site.hidden.includes('founders') && (
         <section id="team" className="border-border border-t px-6 py-24">
@@ -96,7 +77,7 @@ export default function AboutContent() {
               {founders.map((founder) => (
                 <a
                   key={founder.name}
-                  href={founder.linkedin ?? '#team'}
+                  href={founder.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="bg-glass group rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
