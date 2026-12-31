@@ -97,13 +97,13 @@
   position: relative;
   width: 49%;
   order: 2;
-  aspect-ratio: 1.12;
+  aspect-ratio: 1.22;
   overflow: hidden;
   border-radius: 32px 32px 120px 32px;
 }
 .care-cover {
   object-fit: cover;
-  object-position: 38% center;
+  object-position: 35% center;
   animation: care-zoom 1.8s ease-out;
 }
 .care-copy .care-label:before {
@@ -789,7 +789,7 @@
     gap: 30px;
   }
   .care-portrait {
-    aspect-ratio: 0.88;
+    aspect-ratio: 1.15;
   }
   .care-benefits {
     grid-template-columns: 4fr 5fr;
@@ -971,5 +971,50 @@
   .care-list .care-photo {
     width: 24%;
     aspect-ratio: 1;
+  }
+}
+
+/* Keep operator-selected artwork untouched. */
+.care-portrait[data-stock] {
+  box-shadow:
+    0 30px 65px -28px #4982c35c,
+    0 0 75px 22px #d2e8ff8c;
+}
+.care-portrait[data-stock] .care-cover {
+  filter: brightness(1.07) saturate(0.9) contrast(0.96);
+}
+.care-portrait[data-stock]::after,
+.benefit-photo::after,
+.care-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 85% 0%, #fff4df44, transparent 45%),
+    linear-gradient(12deg, #b0d8ff36, transparent 50%);
+}
+.care-portrait[data-stock]::after {
+  background:
+    radial-gradient(ellipse at 44% 0%, #fff9e9a6, transparent 36%),
+    linear-gradient(15deg, #d9ebff9c, transparent 40%),
+    linear-gradient(270deg, #e5f5ff42, transparent 19%);
+}
+.benefit-photo span {
+  z-index: 1;
+}
+.care-photo {
+  position: relative;
+}
+.care-photo img,
+.benefit-photo img,
+.care-detail > img,
+.care-intro > img,
+.care-recruit > img {
+  filter: saturate(0.88) brightness(1.035) contrast(0.97);
+}
+@media (min-width: 721px) and (max-width: 1023px) {
+  .care-portrait[data-stock] {
+    border-bottom-right-radius: 68px;
   }
 }

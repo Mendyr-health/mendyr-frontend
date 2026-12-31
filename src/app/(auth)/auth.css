@@ -1,0 +1,41 @@
+.auth-portrait {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .auth-portrait {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    width: 48%;
+    height: 100svh;
+    min-height: 450px;
+    padding: clamp(28px, 4vw, 72px);
+    background:
+      linear-gradient(0deg, #eaf4ff 1%, #eaf4fff5 18%, #eaf4ff00 51%),
+      radial-gradient(ellipse at 0 0, #fff8e4aa, transparent 42%),
+      url('/listening.webp') center 33% / cover no-repeat #eaf4ff;
+  }
+  .auth-portrait h2 {
+    color: var(--color-foreground);
+    font-size: clamp(2.45rem, min(4.6vw, 7svh), 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.05em;
+    font-weight: 550;
+  }
+  .auth-portrait em {
+    font-family: Georgia, serif;
+    display: block;
+    color: var(--color-primary-dark);
+    font-weight: 400;
+  }
+}
+.auth-fields {
+  padding-top: max(2rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 0 100%, #eaf4ff, transparent 65%), var(--color-background);
+}
+.auth-fields button.bg-gradient-primary {
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-dark));
+}

@@ -32,7 +32,7 @@ function HeroSection() {
   return (
     <section className="care-hero" style={{ backgroundColor: site.background || undefined }}>
       {(!site.background || image) && (
-        <div className="care-portrait">
+        <div className="care-portrait" data-stock={image ? undefined : true}>
           <Image
             className="care-cover"
             src={image || '/home-care.webp'}
