@@ -2,7 +2,7 @@
 import { useWebsite } from '@/lib/website';
 import Image from 'next/image';
 import { Heart, Target, Eye, Users } from 'lucide-react';
-import { LampEffect, BentoGrid, BentoGridItem } from '@/components/aceternity';
+import { BentoGrid, BentoGridItem } from '@/components/aceternity';
 
 const founders = [
   {
@@ -32,16 +32,16 @@ const founders = [
 export default function AboutContent() {
   const site = useWebsite();
   return (
-    <div className="pt-24">
+    <div>
       {/* Hero */}
-      <LampEffect className="py-20">
+      <section className="care-intro">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-4xl font-bold md:text-5xl">
             About <span className="text-gradient">Mendyr</span>
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed">{site.about}</p>
         </div>
-      </LampEffect>
+      </section>
 
       {/* Mission / Vision / Values */}
       <section className="px-6 py-24">
@@ -96,7 +96,7 @@ export default function AboutContent() {
               {founders.map((founder) => (
                 <a
                   key={founder.name}
-                  href={founder.linkedin ?? '#team'}
+                  href={founder.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="bg-glass group rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle, MapPin, Mail, Phone } from 'lucide-react';
 import { apiFetch } from '@/lib/api-client';
 
-import { useWebsite } from '@/lib/website';
+import { contactEmailUrl, useWebsite } from '@/lib/website';
 
 export default function ContactPage() {
   const site = useWebsite();
@@ -16,6 +16,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setFailed(false);
     setLoading(true);
     try {
@@ -34,7 +35,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-24 pb-24">
+    <div className="py-16">
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -64,12 +65,27 @@ export default function ContactPage() {
                 transition={{ delay: idx * 0.1 }}
                 className="bg-glass flex items-start gap-4 rounded-xl p-6"
               >
-                <div className="bg-gradient-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-lg">
+                <div className="bg-gradient-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                   {item.icon}
                 </div>
                 <div>
                   <p className="text-muted-foreground text-sm">{item.label}</p>
-                  <p className="text-foreground font-medium">{item.value}</p>
+                  <p className="text-foreground font-medium">
+                    {item.label === 'Location' ? (
+                      item.value
+                    ) : (
+                      <a
+                        className="hover:underline"
+                        href={
+                          item.label === 'Email'
+                            ? contactEmailUrl(site.email)
+                            : 'tel:' + site.phone.replace(/[^+0-9]/g, '')
+                        }
+                      >
+                        {item.value}
+                      </a>
+                    )}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -188,7 +204,11 @@ export default function ContactPage() {
                 </button>
                 {failed && (
                   <p role="alert" className="text-sm text-red-700">
-                    Unable to send your message. Please try again.
+                    Unable to send your message. Please retry or{' '}
+                    <a className="underline" href={contactEmailUrl(site.email)}>
+                      email us
+                    </a>
+                    .
                   </p>
                 )}
               </form>

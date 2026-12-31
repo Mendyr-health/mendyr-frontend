@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle, Clock, DollarSign, Shield, Heart, Star } from 'lucide-react';
-import { LampEffect, MovingBorder, BentoGrid, BentoGridItem } from '@/components/aceternity';
+import { MovingBorder, BentoGrid, BentoGridItem } from '@/components/aceternity';
 
 export default function BecomeANursePage() {
   const benefits = [
@@ -49,8 +49,8 @@ export default function BecomeANursePage() {
   ];
 
   return (
-    <div className="pt-24">
-      <LampEffect className="py-20">
+    <div>
+      <section className="care-intro">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h1 className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-4xl font-bold md:text-5xl">
             Join the <span className="text-gradient">Mendyr</span> Team
@@ -68,7 +68,7 @@ export default function BecomeANursePage() {
             </Link>
           </MovingBorder>
         </div>
-      </LampEffect>
+      </section>
 
       {/* Benefits */}
       <section className="px-6 py-24">

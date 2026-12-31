@@ -1,15 +1,9 @@
 'use client';
-
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
-  Heart,
-  Users,
-  Activity,
-  Stethoscope,
-  Wrench,
-  AlertTriangle,
   ShieldCheck,
   Eye,
   DollarSign,
@@ -23,185 +17,63 @@ import {
   UserPlus,
   Bell,
   CalendarCheck,
-  Star,
+  ArrowDown,
 } from 'lucide-react';
-import {
-  Spotlight,
-  TextGenerateEffect,
-  BackgroundBeams,
-  MovingBorder,
-  BentoGrid,
-  BentoGridItem,
-  SparklesBackground,
-  ThreeDCard,
-  LampEffect,
-  InfiniteMovingCards,
-} from '@/components/aceternity';
-import { useWebsite } from '@/lib/website';
-import { HEALTHCARE_SERVICES, FAQ_ITEMS, CONTACT_EMAIL } from '@/lib/constants';
+import { BentoGrid, BentoGridItem } from '@/components/aceternity';
+import { CareDirectory } from '@/components/layout/care-directory';
+import { contactEmailUrl, useWebsite } from '@/lib/website';
+import { FAQ_ITEMS, CONTACT_EMAIL } from '@/lib/constants';
 import { apiFetch } from '@/lib/api-client';
-
-const iconMap: Record<string, React.ReactNode> = {
-  Heart: <Heart className="h-6 w-6" />,
-  Users: <Users className="h-6 w-6" />,
-  Activity: <Activity className="h-6 w-6" />,
-  Stethoscope: <Stethoscope className="h-6 w-6" />,
-  Wrench: <Wrench className="h-6 w-6" />,
-  AlertTriangle: <AlertTriangle className="h-6 w-6" />,
-};
-
-// ─── Hero Section ────────────────────────────────
 
 function HeroSection() {
   const site = useWebsite();
+  const [failedImage, setFailedImage] = useState('');
+  const image = site.image !== failedImage ? site.image : '';
+  const split = site.headline.lastIndexOf(' Home ');
+  const next = site.hidden.includes('services') ? '#waitlist' : '#services';
   return (
-    <section
-      style={{
-        backgroundColor: site.background || undefined,
-        backgroundImage: site.image ? 'url("' + encodeURI(site.image) + '")' : undefined,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-      className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden py-12"
-    >
-      <Spotlight className="-top-40 left-0 md:-top-20 md:left-60" fill="var(--color-primary)" />
-      <BackgroundBeams />
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-primary mb-6 inline-flex items-center gap-2 text-sm font-medium hover:underline"
-        >
-          <Star className="h-4 w-4" />
-          <a href="#waitlist">Join the waitlist</a>
-        </motion.div>
-
+    <section className="care-hero" style={{ backgroundColor: site.background || undefined }}>
+      {(!site.background || image) && (
+        <Image
+          className="care-cover"
+          src={image || '/home-care.webp'}
+          onError={() => setFailedImage(image)}
+          fill
+          priority
+          unoptimized
+          alt=""
+        />
+      )}
+      <div className="care-copy">
+        <a className="care-label" href="#waitlist">
+          Join the waitlist
+        </a>
         <h1>
-          <TextGenerateEffect
-            key={site.headline}
-            words={site.headline}
-            className="text-foreground mx-auto max-w-4xl font-[family-name:var(--font-outfit)] text-[clamp(2rem,8vw,5rem)] leading-[1.05] font-bold tracking-tight"
-          />
+          {split > 0 ? (
+            <>
+              {site.headline.slice(0, split)} <em>{site.headline.slice(split + 1)}</em>
+            </>
+          ) : (
+            site.headline
+          )}
         </h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="text-muted-foreground mx-auto mt-6 max-w-2xl px-2 text-base leading-relaxed sm:text-lg md:text-xl"
-        >
-          {site.intro}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.45 }}
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        >
-          <Link
-            href="/register/patient"
-            className="group bg-gradient-primary flex w-full min-w-[220px] items-center justify-center gap-2 rounded-xl px-6 py-4 text-base font-semibold text-white transition-all hover:opacity-90 sm:w-auto sm:text-lg"
-          >
-            Get Started
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+        <p>{site.intro}</p>
+        <div className="hero-links">
+          <Link href="/register/patient" className="care-action">
+            Get started <ArrowRight size={19} />
           </Link>
-          <MovingBorder as="div" containerClassName="cursor-pointer">
-            <Link
-              href="/become-a-nurse"
-              className="text-foreground flex w-full items-center gap-2 px-4 py-1 text-lg font-semibold sm:w-auto"
-            >
-              Become a Nurse
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </MovingBorder>
-        </motion.div>
-
-        {/* Trust badges */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 0.8 }}
-          className="mt-16"
-        >
-          <InfiniteMovingCards
-            speed="slow"
-            items={[
-              { text: 'Verified Nurses', icon: <ShieldCheck className="text-primary h-4 w-4" /> },
-              { text: 'Background Checked', icon: <Eye className="text-primary h-4 w-4" /> },
-              {
-                text: 'Transparent Pricing',
-                icon: <DollarSign className="text-primary h-4 w-4" />,
-              },
-              { text: 'Home-Based Care', icon: <Home className="text-primary h-4 w-4" /> },
-              { text: 'Emergency Support', icon: <Phone className="text-primary h-4 w-4" /> },
-              { text: '24/7 Availability', icon: <CheckCircle className="text-primary h-4 w-4" /> },
-            ]}
-          />
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Services Section ────────────────────────────
-
-function ServicesSection() {
-  return (
-    <section id="services" className="px-6 py-24">
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16 text-center"
-        >
-          <h2 className="text-foreground font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl">
-            Our <span className="text-gradient">Services</span>
-          </h2>
-          <p className="text-muted-foreground mx-auto mt-4 max-w-2xl">
-            Comprehensive healthcare services delivered to your home by verified professionals.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {HEALTHCARE_SERVICES.map((service, idx) => (
-            <ThreeDCard key={service.slug}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <Link href={`/services/${service.slug}`} className="block">
-                  <div className="bg-glass hover:border-primary/30 group h-full rounded-2xl p-6 transition-colors">
-                    <div className="bg-primary/10 text-primary mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-transform group-hover:scale-110">
-                      {iconMap[service.icon]}
-                    </div>
-                    <h3 className="text-foreground mb-2 text-lg font-semibold">{service.name}</h3>
-                    <p className="text-muted-foreground mb-4 line-clamp-2 text-sm">
-                      {service.shortDesc}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-primary text-xs font-medium">
-                        {service.pricingRange}
-                      </span>
-                      <ArrowRight className="text-muted-foreground group-hover:text-primary h-4 w-4 transition-all group-hover:translate-x-1" />
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            </ThreeDCard>
-          ))}
+          <Link className="care-link" href="/become-a-nurse">
+            Become a nurse
+          </Link>
         </div>
       </div>
+      <a className="care-scroll" href={next}>
+        <ArrowDown size={16} />
+        {next === '#services' ? 'Our services' : 'Waitlist'}
+      </a>
     </section>
   );
 }
-
-// ─── Why Mendyr Section ──────────────────────────
 
 function WhyMendyrSection() {
   const features = [
@@ -360,48 +232,20 @@ function HowItWorksSection() {
 
 function NurseCTASection() {
   return (
-    <LampEffect className="py-24">
-      <div className="mx-auto max-w-3xl px-6 text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-foreground mb-4 font-[family-name:var(--font-outfit)] text-3xl font-bold md:text-4xl"
-        >
-          Are You a <span className="text-gradient">Healthcare Professional</span>?
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-muted-foreground mb-8 text-lg"
-        >
-          Join Mendyr&apos;s network of verified nurses and caregivers. Set your own schedule, earn
-          competitive pay, and make a difference in patients&apos; lives.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          <MovingBorder as="div" containerClassName="inline-block cursor-pointer" duration={4000}>
-            <Link
-              href="/register/nurse"
-              className="text-foreground flex items-center gap-2 px-4 py-1 text-lg font-semibold"
-            >
-              Apply as a Nurse
-              <ArrowRight className="h-5 w-5" />
-            </Link>
-          </MovingBorder>
-        </motion.div>
+    <section className="care-recruit">
+      <div>
+        <h2>Are you a healthcare professional?</h2>
+        <p>
+          Join Mendyr’s network of nurses and caregivers. Choose your schedule and provide care in
+          your community.
+        </p>
       </div>
-    </LampEffect>
+      <Link className="care-action" href="/register/nurse">
+        Apply as a nurse <ArrowRight size={18} />
+      </Link>
+    </section>
   );
 }
-
-// ─── FAQ Section ─────────────────────────────────
 
 function FAQSection() {
   const { faqs, email } = useWebsite();
@@ -450,6 +294,7 @@ function FAQSection() {
                 )}
               </button>
               <motion.div
+                aria-hidden={openIndex !== idx}
                 initial={false}
                 animate={{
                   height: openIndex === idx ? 'auto' : 0,
@@ -473,6 +318,7 @@ function FAQSection() {
 // ─── Waitlist CTA Section ────────────────────────
 
 function WaitlistSection() {
+  const site = useWebsite();
   const [email, setEmail] = useState('');
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -499,8 +345,8 @@ function WaitlistSection() {
   };
 
   return (
-    <SparklesBackground className="px-6 py-24">
-      <div id="waitlist">
+    <section id="waitlist" className="care-wait px-6 py-24">
+      <div>
         <div className="mx-auto max-w-2xl text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -524,6 +370,7 @@ function WaitlistSection() {
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
+              role="status"
               className="text-success flex items-center justify-center gap-2"
             >
               <CheckCircle className="h-5 w-5" />
@@ -540,6 +387,8 @@ function WaitlistSection() {
             >
               <input
                 type="email"
+                autoComplete="email"
+                disabled={pending}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 aria-label="Waitlist email"
@@ -553,18 +402,25 @@ function WaitlistSection() {
                 className="bg-gradient-primary flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-medium text-white transition-opacity hover:opacity-90"
               >
                 <Send className="h-4 w-4" />
-                Join Waitlist
+                {pending ? 'Joining…' : 'Join Waitlist'}
               </button>
               {failed && (
                 <p role="alert" className="w-full text-sm text-red-700">
-                  Unable to join the waitlist. Please try again.
+                  Unable to join the waitlist. Please retry or{' '}
+                  <a
+                    className="underline"
+                    href={`${contactEmailUrl(site.email)}?subject=Waitlist%20request`}
+                  >
+                    email us
+                  </a>
+                  .
                 </p>
               )}
             </motion.form>
           )}
         </div>
       </div>
-    </SparklesBackground>
+    </section>
   );
 }
 
@@ -575,7 +431,7 @@ export default function LandingPage() {
   return (
     <>
       <HeroSection />
-      {!hidden.includes('services') && <ServicesSection />}
+      {!hidden.includes('services') && <CareDirectory compact />}
       {!hidden.includes('benefits') && <WhyMendyrSection />}
       {!hidden.includes('steps') && <HowItWorksSection />}
       {!hidden.includes('recruitment') && <NurseCTASection />}

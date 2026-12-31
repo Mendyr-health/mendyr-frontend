@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { z } from 'zod';
 import { apiFetch } from './api-client';
 
@@ -55,6 +56,11 @@ const website = z.object({
 });
 const fallback = website.parse(defaults);
 const WebsiteContext = createContext(fallback);
+export function contactEmailUrl(email: string) {
+  // Keep the address separator while escaping any URL delimiters in the local part.
+  return 'mailto:' + email.split('@').map(encodeURIComponent).join('@');
+}
+
 export function useWebsite() {
   return useContext(WebsiteContext);
 }
@@ -82,5 +88,9 @@ export function WebsiteProvider({ children }: { children: ReactNode }) {
     void load();
     return () => controller.abort();
   }, []);
-  return <WebsiteContext.Provider value={site}>{children}</WebsiteContext.Provider>;
+  return (
+    <WebsiteContext.Provider value={site}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </WebsiteContext.Provider>
+  );
 }
